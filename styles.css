@@ -1,0 +1,669 @@
+/* ===================================
+   GLOBAL STYLES & RESET
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow-x: hidden;
+}
+
+/* ===================================
+   MAIN CONTAINER - Adaptive Height
+   =================================== */
+#main-container {
+    width: 100%;
+    /* Detect if in iframe or standalone */
+    height: 450px; /* Default for iframe */
+    background: #ffffff;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* If opened in new tab (standalone), use 90vh */
+html:not([data-iframe]) #main-container {
+    height: 90vh;
+    margin: 5vh auto;
+    max-width: 1400px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+/* ===================================
+   HEADER TOOLTIP (appears on hover)
+   =================================== */
+#header-tooltip {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+    max-width: 90%;
+}
+
+#main-container:hover #header-tooltip {
+    opacity: 1;
+}
+
+/* ===================================
+   INSTRUCTIONS PANEL (collapsible)
+   =================================== */
+#instructions-panel {
+    background: #e3f2fd;
+    border-bottom: 2px solid #2196f3;
+    padding: 8px 12px;
+}
+
+#toggle-instructions {
+    background: #2196f3;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.3s ease;
+}
+
+#toggle-instructions:hover {
+    background: #1976d2;
+}
+
+#instructions-content {
+    max-height: 200px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    margin-top: 8px;
+}
+
+#instructions-content.collapsed {
+    max-height: 0;
+    margin-top: 0;
+}
+
+#instructions-content ol {
+    margin-left: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ===================================
+   INTERACTIVE AREA (main content)
+   =================================== */
+#interactive-area {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+/* ===================================
+   LEFT PANEL - Apparatus & Controls
+   =================================== */
+#left-panel {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#apparatus-visual {
+    background: #f5f5f5;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#apparatus-svg {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+}
+
+#equation-display {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 8px;
+    padding: 6px;
+    background: #fff3cd;
+    border-radius: 4px;
+    border: 1px solid #ffc107;
+}
+
+/* ===================================
+   CONTROLS SECTION
+   =================================== */
+#controls-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-group {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.control-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.variable-type {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-right: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.variable-type.independent {
+    background: #4caf50;
+    color: white;
+}
+
+.variable-type.controlled {
+    background: #ff9800;
+    color: white;
+}
+
+/* Slider styling */
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#hcl-slider {
+    flex: 1;
+    height: 8px;
+    border-radius: 5px;
+    background: #ddd;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+#hcl-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #4caf50;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+#hcl-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+#hcl-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #4caf50;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border: none;
+}
+
+#hcl-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4caf50;
+    min-width: 100px;
+    text-align: right;
+}
+
+/* Controlled variables */
+.controlled-vars {
+    background: #fff3e0;
+    border-color: #ff9800;
+}
+
+.fixed-params {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.param-item {
+    background: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #ffcc80;
+}
+
+/* ===================================
+   BUTTONS
+   =================================== */
+.button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    min-height: 44px; /* Touch-friendly */
+}
+
+.action-btn.primary {
+    background: #4caf50;
+    color: white;
+}
+
+.action-btn.primary:hover:not(:disabled) {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.action-btn.secondary {
+    background: #2196f3;
+    color: white;
+}
+
+.action-btn.secondary:hover:not(:disabled) {
+    background: #1976d2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.action-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.compact-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    background: #607d8b;
+    color: white;
+    transition: background 0.3s ease;
+    min-height: 32px;
+}
+
+.compact-btn:hover {
+    background: #455a64;
+}
+
+/* ===================================
+   REACTION STATUS
+   =================================== */
+#reaction-status {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.status-label {
+    font-weight: 600;
+}
+
+.status-value {
+    font-size: 18px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+#target-indicator {
+    margin-top: 8px;
+    padding: 8px;
+    background: #4caf50;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 600;
+    animation: pulse 1s ease-in-out;
+}
+
+#target-indicator.hidden {
+    display: none;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ===================================
+   RIGHT PANEL - Graph & Results
+   =================================== */
+#right-panel {
+    flex: 1.2;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#graph-container {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: relative;
+    flex: 1;
+    min-height: 200px;
+}
+
+#graph-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#graph-legend {
+    margin-top: 8px;
+    font-size: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-color {
+    width: 16px;
+    height: 3px;
+    border-radius: 1px;
+}
+
+/* ===================================
+   RESULTS TABLE
+   =================================== */
+#results-section {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.section-header h3 {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+}
+
+#results-table-container {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+}
+
+#results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#results-table th {
+    background: #2196f3;
+    color: white;
+    padding: 6px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#results-table td {
+    padding: 6px;
+    border-bottom: 1px solid #eee;
+}
+
+#results-table tbody tr:hover {
+    background: #f0f7ff;
+}
+
+#results-table tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* ===================================
+   INTERPRETATION HINT
+   =================================== */
+#interpretation-hint {
+    background: #e8f5e9;
+    border: 2px solid #4caf50;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #2e7d32;
+}
+
+/* ===================================
+   ANALYTICS PANEL (collapsible)
+   =================================== */
+#analytics-panel {
+    background: #f5f5f5;
+    border-top: 2px solid #607d8b;
+    padding: 8px 12px;
+}
+
+.analytics-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+#analytics-content {
+    max-height: 150px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    margin-top: 8px;
+}
+
+#analytics-content.collapsed {
+    max-height: 0;
+    margin-top: 0;
+}
+
+#action-log {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px;
+    max-height: 130px;
+    overflow-y: auto;
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+}
+
+.log-entry {
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+    line-height: 1.4;
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-time {
+    color: #666;
+    font-weight: 600;
+}
+
+.log-action {
+    color: #2196f3;
+}
+
+.log-value {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+/* ===================================
+   UTILITY CLASSES
+   =================================== */
+.hidden {
+    display: none !important;
+}
+
+/* ===================================
+   ANIMATIONS
+   =================================== */
+@keyframes bubble-rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+}
+
+.bubble-animate {
+    animation: bubble-rise 2s ease-in infinite;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN - Mobile
+   =================================== */
+@media (max-width: 768px) {
+    #interactive-area {
+        flex-direction: column;
+    }
+    
+    #left-panel, #right-panel {
+        min-width: 100%;
+    }
+    
+    .fixed-params {
+        grid-template-columns: 1fr;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .action-btn {
+        width: 100%;
+    }
+    
+    #apparatus-svg {
+        max-height: 200px;
+    }
+}
+
+/* ===================================
+   TOUCH ENHANCEMENTS
+   =================================== */
+@media (hover: none) and (pointer: coarse) {
+    /* Increase touch targets on mobile */
+    .action-btn {
+        min-height: 48px;
+        font-size: 15px;
+    }
+    
+    .compact-btn {
+        min-height: 40px;
+        padding: 8px 14px;
+    }
+    
+    #hcl-slider::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+    }
+    
+    #hcl-slider::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* ===================================
+   SCROLLBAR STYLING
+   =================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

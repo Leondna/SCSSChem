@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Speed of Reaction - CaCO₃ + HCl</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main container that adapts to iframe or standalone -->
+    <div id="main-container">
+        
+        <!-- Tooltip for header information (appears on hover over main panel) -->
+        <div id="header-tooltip" class="tooltip">
+            Speed of Reaction: CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + CO₂(g) + H₂O(l)
+            <br><small>Investigate how [HCl] affects the rate of CO₂ production</small>
+        </div>
+
+        <!-- Instructions panel - collapsible to save space -->
+        <div id="instructions-panel">
+            <button id="toggle-instructions" class="compact-btn">📋 Instructions</button>
+            <div id="instructions-content" class="collapsed">
+                <ol>
+                    <li>Adjust [HCl] concentration using the slider</li>
+                    <li>Press <strong>Start Reaction</strong> to begin</li>
+                    <li>Observe CO₂ volume increase until 50.0 cm³</li>
+                    <li>Record time and compare different concentrations</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Main interactive area -->
+        <div id="interactive-area">
+            
+            <!-- LEFT PANEL: Reaction Setup & Controls -->
+            <div id="left-panel">
+                
+                <!-- Visual representation of apparatus -->
+                <div id="apparatus-visual">
+                    <svg id="apparatus-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Conical flask -->
+                        <defs>
+                            <linearGradient id="flaskGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#e8f4f8;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#b3d9e8;stop-opacity:0.6" />
+                            </linearGradient>
+                            <linearGradient id="acidGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffeb99;stop-opacity:0.7" />
+                                <stop offset="100%" style="stop-color:#ffd966;stop-opacity:0.9" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Flask body -->
+                        <path id="flask-body" d="M 120 80 L 120 120 L 80 200 Q 80 220 100 220 L 200 220 Q 220 220 220 200 L 180 120 L 180 80 Z" 
+                              fill="url(#flaskGradient)" stroke="#333" stroke-width="2"/>
+                        
+                        <!-- Flask neck -->
+                        <rect x="120" y="60" width="60" height="20" fill="url(#flaskGradient)" stroke="#333" stroke-width="2"/>
+                        
+                        <!-- HCl solution (animated level) -->
+                        <path id="hcl-solution" d="M 85 190 L 95 210 Q 95 215 100 215 L 200 215 Q 205 215 205 210 L 215 190 Z" 
+                              fill="url(#acidGradient)" opacity="0.8"/>
+                        
+                        <!-- CaCO₃ chips (small rectangles at bottom) -->
+                        <rect x="130" y="205" width="12" height="8" fill="#ddd" stroke="#999" stroke-width="1" rx="1"/>
+                        <rect x="145" y="207" width="10" height="6" fill="#ddd" stroke="#999" stroke-width="1" rx="1"/>
+                        <rect x="160" y="206" width="11" height="7" fill="#ddd" stroke="#999" stroke-width="1" rx="1"/>
+                        
+                        <!-- Bubbles (CO₂) - animated -->
+                        <g id="bubbles-group" opacity="0">
+                            <circle class="bubble" cx="140" cy="200" r="3" fill="#fff" opacity="0.7"/>
+                            <circle class="bubble" cx="155" cy="195" r="2.5" fill="#fff" opacity="0.7"/>
+                            <circle class="bubble" cx="165" cy="198" r="2" fill="#fff" opacity="0.7"/>
+                            <circle class="bubble" cx="150" cy="185" r="3" fill="#fff" opacity="0.7"/>
+                            <circle class="bubble" cx="145" cy="175" r="2" fill="#fff" opacity="0.7"/>
+                        </g>
+                        
+                        <!-- Delivery tube -->
+                        <path d="M 180 90 L 220 90 L 220 140" fill="none" stroke="#666" stroke-width="3"/>
+                        
+                        <!-- Gas syringe -->
+                        <g id="gas-syringe">
+                            <!-- Syringe barrel -->
+                            <rect x="215" y="140" width="70" height="30" fill="#f0f0f0" stroke="#333" stroke-width="2" rx="2"/>
+                            <!-- Syringe plunger -->
+                            <rect id="syringe-plunger" x="217" y="142" width="5" height="26" fill="#666"/>
+                            <!-- Volume markings -->
+                            <line x1="235" y1="140" x2="235" y2="170" stroke="#999" stroke-width="0.5"/>
+                            <line x1="255" y1="140" x2="255" y2="170" stroke="#999" stroke-width="0.5"/>
+                            <line x1="275" y1="140" x2="275" y2="170" stroke="#999" stroke-width="0.5"/>
+                            <text x="235" y="137" font-size="8" fill="#333" text-anchor="middle">25</text>
+                            <text x="255" y="137" font-size="8" fill="#333" text-anchor="middle">50</text>
+                            <text x="275" y="137" font-size="8" fill="#333" text-anchor="middle">75</text>
+                        </g>
+                        
+                        <!-- Labels -->
+                        <text x="150" y="50" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">Conical Flask</text>
+                        <text x="250" y="190" font-size="10" fill="#333" text-anchor="middle">Gas Syringe</text>
+                    </svg>
+                    
+                    <!-- Equation display -->
+                    <div id="equation-display">
+                        CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + CO₂(g) + H₂O(l)
+                    </div>
+                </div>
+
+                <!-- Controls Section -->
+                <div id="controls-section">
+                    
+                    <!-- Variable Control -->
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span class="variable-type independent">Independent Variable</span>
+                            [HCl] Concentration:
+                        </label>
+                        <div class="slider-container">
+                            <input type="range" id="hcl-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                            <output id="hcl-value">1.0 mol dm⁻³</output>
+                        </div>
+                    </div>
+
+                    <!-- Controlled Variables (fixed) -->
+                    <div class="control-group controlled-vars">
+                        <div class="control-label">
+                            <span class="variable-type controlled">Controlled Variables</span>
+                        </div>
+                        <div class="fixed-params">
+                            <div class="param-item">Volume of HCl: <strong>50.0 cm³</strong></div>
+                            <div class="param-item">Mass of CaCO₃: <strong>2.00 g</strong></div>
+                            <div class="param-item">Surface area: <strong>chips</strong></div>
+                            <div class="param-item">Temperature: <strong>25 °C</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="button-group">
+                        <button id="start-btn" class="action-btn primary">▶ Start Reaction</button>
+                        <button id="reset-btn" class="action-btn secondary">↻ Reset</button>
+                        <button id="run-again-btn" class="action-btn secondary" disabled>⟳ Run Again</button>
+                    </div>
+
+                    <!-- Timer and CO₂ Display -->
+                    <div id="reaction-status">
+                        <div class="status-item">
+                            <span class="status-label">Timer:</span>
+                            <span id="timer-display" class="status-value">0.0 s</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">CO₂ Volume:</span>
+                            <span id="co2-display" class="status-value">0.0 cm³</span>
+                        </div>
+                        <div id="target-indicator" class="hidden">
+                            ✓ Target reached: 50.0 cm³ in <span id="final-time">0</span> s
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Graph & Results -->
+            <div id="right-panel">
+                
+                <!-- Graph Canvas -->
+                <div id="graph-container">
+                    <canvas id="graph-canvas"></canvas>
+                    <div id="graph-legend"></div>
+                </div>
+
+                <!-- Results Table -->
+                <div id="results-section">
+                    <div class="section-header">
+                        <h3>Results Table</h3>
+                        <button id="export-csv-btn" class="compact-btn">💾 Export CSV</button>
+                        <button id="clear-results-btn" class="compact-btn">🗑️ Clear</button>
+                    </div>
+                    <div id="results-table-container">
+                        <table id="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Trial #</th>
+                                    <th>[HCl] (mol dm⁻³)</th>
+                                    <th>Time to 50.0 cm³ (s)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-tbody">
+                                <!-- Results will be added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Interpretation Hint -->
+                <div id="interpretation-hint">
+                    💡 <strong>Key Concept:</strong> Greater concentration → more frequent effective collisions → faster CO₂ production
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Panel (collapsible) -->
+        <div id="analytics-panel">
+            <div class="analytics-header">
+                <button id="toggle-analytics" class="compact-btn">📊 Action Log</button>
+                <button id="clear-log-btn" class="compact-btn">Clear Log</button>
+            </div>
+            <div id="analytics-content" class="collapsed">
+                <div id="action-log"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
